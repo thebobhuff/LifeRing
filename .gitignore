@@ -1,0 +1,9 @@
+build/
+emulator-web/__pycache__/
+firmware/.pio/
+firmware/.vscode/
+lifering-state.bin
+web/lifering.js
+web/lifering.wasm
+web/lifering.html
+.cache/

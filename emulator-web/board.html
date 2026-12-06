@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LifeRing ESP32 Emulator</title>
+  <link rel="stylesheet" href="board.css">
+  <script type="module" src="board.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LifeRing<span> / ESP32 Emulator</span></h1>
+      <a href="lifering.html">Classic emulator</a>
+    </header>
+    <div class="workspace">
+      <section class="device" aria-label="Virtual device">
+        <div class="bezel" id="bezel">
+          <div class="panel">
+            <canvas id="screen" width="480" height="480" tabindex="0" aria-label="LifeRing touchscreen"></canvas>
+          </div>
+        </div>
+        <div class="knob-controls" role="group" aria-label="Rotary encoder">
+          <button id="left" type="button" aria-label="Turn counterclockwise">↶</button>
+          <button id="press" type="button">Press knob</button>
+          <button id="right" type="button" aria-label="Turn clockwise">↷</button>
+        </div>
+        <p class="help" id="knob-help">Drag the bezel, scroll, or use the arrow keys. Hold the knob button or Enter to go back.</p>
+      </section>
+      <aside aria-label="Board controls and diagnostics">
+        <section class="card">
+          <h2>Virtual board</h2>
+          <label for="board">Board profile</label>
+          <select id="board">
+            <option value="crowpanel21">Elecrow CrowPanel 2.1″ Rotary</option>
+            <option value="viewe21">VIEWE UEDX48480021-MD80ET</option>
+          </select>
+          <label class="check"><input id="touch" type="checkbox" checked> Touch controller connected</label>
+          <div class="actions">
+            <button type="button" id="reset">Reboot</button>
+            <a id="peer" target="_blank" rel="noopener">Open sync peer ↗</a>
+          </div>
+          <dl class="readings">
+            <div><dt>Panel</dt><dd>480 × 480 RGB565</dd></div>
+            <div><dt>Backlight</dt><dd id="brightness">—</dd></div>
+            <div><dt>Radio</dt><dd id="radio">Off</dd></div>
+          </dl>
+        </section>
+        <section class="card">
+          <h2>Serial console <small>115200 baud</small></h2>
+          <p id="status" role="status">Starting firmware…</p>
+          <pre id="serial" tabindex="0" aria-label="Firmware serial output"></pre>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

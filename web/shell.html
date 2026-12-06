@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LifeRing</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #07080c; color: #f4f1ea; font-family: sans-serif; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    canvas { border-radius: 50%; }
+    p { max-width: 520px; text-align: center; color: #9aa1b2; font-size: 14px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h1>LifeRing</h1>
+  <canvas id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+  <p>Wheel or arrow keys turn the knob. Enter presses it. Click and drag the round screen. U undoes, N passes the turn, M opens the menu.</p>
+  {{{ SCRIPT }}}
+</body>
+</html>
